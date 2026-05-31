@@ -120,12 +120,6 @@ dotnet tool run dotnet-ef database update
 dotnet run
 ```
 
-## Capturas
-_Espacio reservado para futuras imagenes._
-
-## Autor
-_Tu nombre aqui._
-
 ## Notas de portabilidad
 - No se incluyen credenciales reales en el repositorio.
 - `.env` esta excluido por `.gitignore`.
