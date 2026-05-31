@@ -1,0 +1,20 @@
+@model MVCProjects.Models.Recipe
+
+@{
+    ViewData["Title"] = "Detalle de Receta";
+}
+
+<h1 class="h3 mb-3">@Model.Title</h1>
+
+<div class="card">
+    <div class="card-body">
+        <span class="badge bg-secondary mb-2">@Model.FoodType</span>
+        <h5 class="card-title">Descripcion</h5>
+        <p class="card-text">@Model.Description</p>
+        <h6>Ingredientes</h6>
+        <p class="card-text">@Model.Ingredients</p>
+        <p class="text-muted">Creada: @Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</p>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-outline-secondary mt-3">Volver</a>

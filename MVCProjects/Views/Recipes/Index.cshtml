@@ -1,0 +1,69 @@
+@model IReadOnlyList<MVCProjects.Models.Recipe>
+
+@{
+    ViewData["Title"] = "Plataforma de Recetas";
+    var foodTypes = ViewBag.FoodTypes as List<string> ?? new List<string>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Plataforma de Recetas</h1>
+    <a class="btn btn-primary" asp-action="Create">Nueva receta</a>
+</div>
+
+<form method="get" class="card p-3 mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-md-4">
+            <label class="form-label">Buscar</label>
+            <input class="form-control" name="search" value="@ViewBag.Search" placeholder="Nombre o ingredientes" />
+        </div>
+        <div class="col-12 col-md-3">
+            <label class="form-label">Ingrediente</label>
+            <input class="form-control" name="ingredient" value="@ViewBag.Ingredient" placeholder="Ej: pollo" />
+        </div>
+        <div class="col-12 col-md-3">
+            <label class="form-label">Tipo de comida</label>
+            <select class="form-select" name="foodType">
+                <option value="">Todos</option>
+                @foreach (var type in foodTypes)
+                {
+                    <option value="@type" selected="@(type == (string?)ViewBag.FoodType)">@type</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-md-2">
+            <button type="submit" class="btn btn-outline-secondary w-100">Aplicar</button>
+        </div>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No hay recetas registradas.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0">@item.Title</h5>
+                            <span class="badge bg-secondary">@item.FoodType</span>
+                        </div>
+                        <p class="card-text">@item.Description</p>
+                        <p class="small text-muted mb-2">Ingredientes: @item.Ingredients</p>
+                        <div class="mt-auto d-flex gap-2">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Ver</a>
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Cronometro Online";
+}
+
+<h1 class="h3 mb-3">Cronometro Online</h1>
+
+<div class="card p-3 mb-3">
+    <div class="display-4 text-center fw-bold" id="time">00:00:00</div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <button id="start" class="btn btn-success">Iniciar</button>
+    <button id="pause" class="btn btn-warning">Pausar</button>
+    <button id="reset" class="btn btn-secondary">Reiniciar</button>
+    <button id="lap" class="btn btn-outline-primary">Vuelta</button>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Vueltas</h5>
+        <ul id="laps" class="list-group list-group-flush"></ul>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let timerId = null;
+        let startTime = 0;
+        let elapsed = 0;
+
+        const timeDisplay = document.getElementById("time");
+        const lapsList = document.getElementById("laps");
+
+        function formatTime(ms) {
+            const minutes = Math.floor(ms / 60000);
+            const seconds = Math.floor((ms % 60000) / 1000);
+            const centis = Math.floor((ms % 1000) / 10);
+            return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}:${String(centis).padStart(2, "0")}`;
+        }
+
+        function updateDisplay() {
+            timeDisplay.textContent = formatTime(elapsed);
+        }
+
+        function startTimer() {
+            if (timerId) {
+                return;
+            }
+            startTime = Date.now() - elapsed;
+            timerId = setInterval(() => {
+                elapsed = Date.now() - startTime;
+                updateDisplay();
+            }, 10);
+        }
+
+        function pauseTimer() {
+            if (!timerId) {
+                return;
+            }
+            clearInterval(timerId);
+            timerId = null;
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            elapsed = 0;
+            updateDisplay();
+            lapsList.innerHTML = "";
+        }
+
+        function addLap() {
+            if (elapsed === 0) {
+                return;
+            }
+            const lapItem = document.createElement("li");
+            lapItem.className = "list-group-item";
+            lapItem.textContent = `Vuelta ${lapsList.children.length + 1}: ${formatTime(elapsed)}`;
+            lapsList.prepend(lapItem);
+        }
+
+        document.getElementById("start").addEventListener("click", startTimer);
+        document.getElementById("pause").addEventListener("click", pauseTimer);
+        document.getElementById("reset").addEventListener("click", resetTimer);
+        document.getElementById("lap").addEventListener("click", addLap);
+
+        updateDisplay();
+    </script>
+}

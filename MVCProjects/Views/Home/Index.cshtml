@@ -1,0 +1,119 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="mb-4">
+    <h1 class="h2">Dashboard</h1>
+    <p class="text-muted">Accesos rapidos a los modulos del proyecto.</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Lista de Tareas</h5>
+                <p class="card-text">Crear, completar y eliminar tareas.</p>
+                <a asp-controller="Tasks" asp-action="Index" class="btn btn-primary mt-auto">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Calculadora de Propinas</h5>
+                <p class="card-text">Calcula propina y total a pagar.</p>
+                <a asp-controller="TipCalculator" asp-action="Index" class="btn btn-primary mt-auto">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border border-2 border-secondary border-opacity-25">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Generador de Contraseñas</h5>
+                <p class="card-text">Crea contrasenas seguras al instante.</p>
+                <a asp-controller="PasswordGenerator" asp-action="Index" class="btn btn-primary mt-auto">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border border-2 border-secondary border-opacity-25">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Gestor de Gastos</h5>
+                <p class="card-text">Registra y revisa tus gastos.</p>
+                <a asp-controller="Expense" asp-action="Index" class="btn btn-primary mt-auto">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border border-2 border-secondary border-opacity-25">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Sistema de Reservas</h5>
+                <p class="card-text">Crea y confirma reservas.</p>
+                <a asp-controller="Reservation" asp-action="Index" class="btn btn-primary mt-auto">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border border-2 border-secondary border-opacity-25">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Gestor de Notas</h5>
+                <p class="card-text">Crea y busca notas por categoria.</p>
+                <a asp-controller="Notes" asp-action="Index" class="btn btn-primary mt-auto">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border border-2 border-secondary border-opacity-25">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Calendario de Eventos</h5>
+                <p class="card-text">Agenda y recordatorios de eventos.</p>
+                <a asp-controller="Events" asp-action="Index" class="btn btn-primary mt-auto">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border border-2 border-secondary border-opacity-25">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Plataforma de Recetas</h5>
+                <p class="card-text">Crea y filtra recetas por tipo.</p>
+                <a asp-controller="Recipes" asp-action="Index" class="btn btn-primary mt-auto">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border border-2 border-secondary border-opacity-25">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Juego de Memoria</h5>
+                <p class="card-text">Encuentra pares en el menor numero de intentos.</p>
+                <a asp-controller="MemoryGame" asp-action="Index" class="btn btn-primary mt-auto">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border border-2 border-secondary border-opacity-25">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Plataforma de Encuestas</h5>
+                <p class="card-text">Crea encuestas y revisa resultados.</p>
+                <a asp-controller="Surveys" asp-action="Index" class="btn btn-primary mt-auto">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border border-2 border-secondary border-opacity-25">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Cronometro Online</h5>
+                <p class="card-text">Mide tiempo y registra vueltas.</p>
+                <a asp-controller="Stopwatch" asp-action="Index" class="btn btn-primary mt-auto">Entrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border border-2 border-secondary border-opacity-25">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Proximo modulo</h5>
+                <p class="card-text">Espacio listo para nuevos modulos.</p>
+                <button class="btn btn-outline-secondary mt-auto" disabled>Proximamente</button>
+            </div>
+        </div>
+    </div>
+</div>

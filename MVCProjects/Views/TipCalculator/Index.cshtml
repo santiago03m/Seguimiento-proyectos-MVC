@@ -1,0 +1,42 @@
+@model MVCProjects.Models.TipCalculatorViewModel
+
+@{
+    ViewData["Title"] = "Calculadora de Propinas";
+}
+
+<h1 class="h3 mb-3">Calculadora de Propinas</h1>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-warning">Revisa los valores ingresados. Deben ser numericos y mayores a cero.</div>
+}
+
+<form asp-action="Index" method="post" class="card p-3 mb-4">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label asp-for="BillAmount" class="form-label">Monto de la cuenta</label>
+        <input asp-for="BillAmount" class="form-control" type="number" step="0.01" min="0.01" />
+        <span asp-validation-for="BillAmount" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TipPercentage" class="form-label">Porcentaje de propina</label>
+        <input asp-for="TipPercentage" class="form-control" type="number" step="0.01" min="0.01" max="100" />
+        <span asp-validation-for="TipPercentage" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Calcular</button>
+</form>
+
+@if (Model.TipAmount > 0)
+{
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Resultado</h5>
+            <p class="mb-1"><strong>Propina:</strong> @Model.TipAmount.ToString("0.00")</p>
+            <p class="mb-0"><strong>Total a pagar:</strong> @Model.TotalAmount.ToString("0.00")</p>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

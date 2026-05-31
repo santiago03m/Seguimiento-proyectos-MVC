@@ -1,0 +1,40 @@
+@model MVCProjects.Models.SurveyResultsViewModel
+
+@{
+    ViewData["Title"] = "Resultados";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Resultados: @Model.Title</h1>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+</div>
+
+@foreach (var question in Model.Questions)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">@question.QuestionText</h5>
+            <p class="text-muted">Total respuestas: @question.TotalAnswers</p>
+
+            @if (question.TotalAnswers == 0)
+            {
+                <div class="alert alert-info mb-0">Sin respuestas todavia.</div>
+            }
+            else
+            {
+                @foreach (var answer in question.Answers)
+                {
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between">
+                            <span>@answer.AnswerText (@answer.Count)</span>
+                            <span>@answer.Percent.ToString("0.0")%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: @answer.Percent.ToString("0.0")%"></div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+}

@@ -1,0 +1,70 @@
+@model IReadOnlyList<MVCProjects.Models.Expense>
+
+@{
+    ViewData["Title"] = "Gestor de Gastos";
+    var selectedMonth = (int)ViewBag.SelectedMonth;
+    var selectedYear = (int)ViewBag.SelectedYear;
+    var currentMonthTotal = (decimal)ViewBag.CurrentMonthTotal;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Gestor de Gastos</h1>
+    <a class="btn btn-primary" asp-action="Create">Nuevo gasto</a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-3">
+                <label class="form-label">Mes</label>
+                <select class="form-select" name="month" form="filterForm">
+                    @for (var m = 1; m <= 12; m++)
+                    {
+                        <option value="@m" selected="@(m == selectedMonth)">@m</option>
+                    }
+                </select>
+            </div>
+            <div class="col-12 col-md-3">
+                <label class="form-label">Ano</label>
+                <input class="form-control" type="number" name="year" value="@selectedYear" form="filterForm" />
+            </div>
+            <div class="col-12 col-md-3">
+                <form id="filterForm" method="get"></form>
+                <button type="submit" class="btn btn-outline-secondary" form="filterForm">Filtrar</button>
+            </div>
+            <div class="col-12 col-md-3 text-md-end">
+                <div class="fw-bold">Total mes actual</div>
+                <div class="text-primary">@currentMonthTotal.ToString("0.00")</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No hay gastos registrados.</div>
+}
+else
+{
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Titulo</th>
+                <th>Categoria</th>
+                <th>Monto</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Category</td>
+                <td>@item.Amount.ToString("0.00")</td>
+                <td>@item.Date.ToString("yyyy-MM-dd")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,59 @@
+@model MVCProjects.Models.PasswordGeneratorViewModel
+
+@{
+    ViewData["Title"] = "Generador de Contraseñas";
+}
+
+<h1 class="h3 mb-3">Generador de Contraseñas Seguras</h1>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-warning">Revisa los datos y selecciona al menos una opcion.</div>
+}
+
+<form asp-action="Index" method="post" class="card p-3 mb-4">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label asp-for="Length" class="form-label">Longitud (6 a 32)</label>
+        <input asp-for="Length" class="form-control" type="number" min="6" max="32" />
+        <span asp-validation-for="Length" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tipos de caracteres</label>
+        <div class="form-check">
+            <input asp-for="IncludeUppercase" class="form-check-input" />
+            <label asp-for="IncludeUppercase" class="form-check-label">Mayusculas</label>
+        </div>
+        <div class="form-check">
+            <input asp-for="IncludeLowercase" class="form-check-input" />
+            <label asp-for="IncludeLowercase" class="form-check-label">Minusculas</label>
+        </div>
+        <div class="form-check">
+            <input asp-for="IncludeNumbers" class="form-check-input" />
+            <label asp-for="IncludeNumbers" class="form-check-label">Numeros</label>
+        </div>
+        <div class="form-check">
+            <input asp-for="IncludeSymbols" class="form-check-input" />
+            <label asp-for="IncludeSymbols" class="form-check-label">Simbolos</label>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Generar contrasena</button>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.GeneratedPassword))
+{
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Contrasena generada</h5>
+            <div class="alert alert-success mb-0">
+                <strong>@Model.GeneratedPassword</strong>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

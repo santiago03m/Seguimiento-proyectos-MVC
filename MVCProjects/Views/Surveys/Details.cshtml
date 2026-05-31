@@ -1,0 +1,30 @@
+@model MVCProjects.Models.Survey
+
+@{
+    ViewData["Title"] = "Responder Encuesta";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@Model.Title</h1>
+    <a asp-action="Results" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Ver resultados</a>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-warning">Escribe al menos una respuesta antes de enviar.</div>
+}
+
+<form asp-action="Details" method="post" class="card p-3">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    @foreach (var question in Model.Questions)
+    {
+        <div class="mb-3">
+            <label class="form-label fw-bold">@question.Text</label>
+            <input class="form-control" name="answers[@question.Id]" placeholder="Escribe tu respuesta" />
+        </div>
+    }
+
+    <button type="submit" class="btn btn-primary">Enviar respuestas</button>
+</form>
